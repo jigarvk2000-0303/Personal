@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 0;font-family:'Segoe UI',sans-serif;text-align:center;color:#815c75;background:linear-gradient(135deg,#fff0f5,#f3eaff,#eaf5ff);overflow-x:hidden}
+.container{position:relative;z-index:2;width:90%;max-width:450px;margin:25px auto;padding:30px 20px;border-radius:28px;background:#ffffffbd;box-shadow:0 15px 45px #dbaacb40}
+.tag{color:#c45f88;font-size:12px;letter-spacing:2px;margin-bottom:25px}
+h1{color:#c45f88;font-size:26px;margin:10px 0}
+.subtitle{color:#a17d91;margin:18px 0}
+.korean-heart{font-size:95px;color:#f28cb5;margin:25px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.small{font-size:14px;color:#a17d91}
+button{border:0;background:linear-gradient(135deg,#f5a6c4,#d99ee9);color:white;padding:15px 35px;border-radius:30px;font-size:16px;font-weight:bold;margin-top:25px;cursor:pointer;box-shadow:0 6px 20px #d99ee966}
+#surprise{display:none}
+.big-heart{font-size:95px;margin:18px 0;animation:pop .8s ease-out,pulse 1.5s infinite .8s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.photo-frame{margin:20px auto;padding:10px;max-width:310px;background:white;border-radius:22px;box-shadow:0 10px 30px #d99bb955}
+.photo-frame img{width:100%;display:block;border-radius:16px}
+.photo-frame p{color:#c45f88;font-size:13px;padding:12px 5px 5px;margin:0}
+.message{background:#fff5fa;padding:22px;border-radius:20px;line-height:1.85;margin-top:20px;font-size:15px}
+.message h2{color:#c45f88;font-size:21px;margin-top:20px}
+.footer{color:#ad8ca0;font-size:12px;margin-top:22px;line-height:1.8}
+.floating{position:fixed;pointer-events:none;animation:fly 5.5s linear forwards;z-index:1;opacity:.72}
+@keyframes fly{to{transform:translateY(-100vh) rotate(360deg) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="tag">A LITTLE SURPRISE FOR YOU ♡</div>
+  <div id="opening">
+    <h1>Hey, You! 🌷</h1>
+    <p class="subtitle">I have something tiny for you...</p>
+    <div class="korean-heart">♡</div>
+    <p class="small">There's a little love hidden here.</p>
+    <button onclick="revealHeart()">TAP HERE ♡</button>
+  </div>
+  <div id="surprise">
+    <div class="big-heart">💗</div>
+    <h1>Sending you a BIG HEART!</h1>
+    <div class="photo-frame">
+      <img src="1000463940.webp" alt="A special memory">
+      <p>One little memory to make you smile ♡</p>
+    </div>
+    <div class="message">
+      <p>I really wanted to be there, cheering for you at your marathon.</p>
+      <p>But since I couldn't make it... here's my little <b style="color:#c45f88">digital presence</b>. 🥹</p>
+      <p>Imagine me standing at the finish line, cheering the loudest and clapping for you!</p>
+      <h2>SO SO PROUD OF YOU! ♡</h2>
+      <p>You did amazing, marathon star! 🌸</p>
+    </div>
+    <p class="footer">A virtual hug, a million hearts and endless cheers.<br>From your not-so-physically-present friend. 😂</p>
+  </div>
+</div>
+<script>
+const hearts=['💗','💕','💖','💓','🩷','♡','✨'];
+
+function createMovingHeart(){
+ const el=document.createElement('div');
+ el.className='floating';
+ el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.top='105vh';
+ el.style.fontSize=(13+Math.random()*13)+'px';
+ el.style.animationDuration=(7+Math.random()*4)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),11500);
+}
+setInterval(createMovingHeart,1100);
+
+function revealHeart(){
+ document.getElementById('opening').style.display='none';
+ document.getElementById('surprise').style.display='block';
+ for(let i=0;i<12;i++){
+  const el=document.createElement('div');el.className='floating';
+  el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  el.style.left=Math.random()*100+'vw';el.style.top=(35+Math.random()*55)+'vh';
+  el.style.fontSize=(18+Math.random()*24)+'px';el.style.animationDelay=Math.random()*.8+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),4000);
+ }
+}
+</script>
+</body></html>
